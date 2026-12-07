@@ -1,7 +1,7 @@
 # NPMplus for Home Assistant: the files of an upstream release on the shared Home Assistant base image.
 # renovate: datasource=docker depName=docker.io/zoeyvid/npmplus
 ARG NPMPLUS_VERSION=2026-11-18-r1
-ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.24-2026.11.0
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 
 FROM docker.io/zoeyvid/npmplus:${NPMPLUS_VERSION} AS npmplus
 

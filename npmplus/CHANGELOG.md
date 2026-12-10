@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.10
+
+* 📦 Update zoeyvid/npmplus to 2026-12-09-r2 (was 2026-11-18-r1).
+
+* Original upstream changelog: [upstream release](https://github.com/ZoeyVid/NPMplus/releases/tag/2026-12-09-r2)
+
+* The base image stays on Alpine 3.24, the release of the NPMplus image: its native Node.js modules do not load on the Node.js of Alpine 3.25. The tests now open a database and compare the Alpine releases, so a base update that does not fit fails the build.
+
 ## 2026.11.21.8
 
 * The host name of the machine (*Settings → System → Network*) and its `.local` variant resolve to `127.0.0.1` inside the app, so proxy hosts can target `hassos:8123`.

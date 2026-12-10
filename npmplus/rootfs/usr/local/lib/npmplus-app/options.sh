@@ -16,6 +16,12 @@ readonly APP_DEFAULTS=(
   NPM_PORT=5594  # the admin interface over TLS; the ingress server shares the port (see ingress.sh)
 )
 
+# NPMplus starts as root, prepares its folders and then drops to PUID:PGID. The app lets it drop to
+# an unprivileged user, which cannot bind ports below 1024: HTTPS moves to 8443 (the router forwards
+# 443 to it). `advanced.run_as_root` keeps the upstream behaviour with the standard port.
+readonly UNPRIVILEGED_DEFAULTS=(PUID=1000 PGID=1000 HTTPS_PORT=8443)
+readonly ROOT_DEFAULTS=(PUID=0 PGID=0 HTTPS_PORT=443)
+
 # Reads a single option by its dotted path ("migration.source"); prints nothing when it is unset.
 options::get() {
   jq --raw-output --arg path "$1" \
@@ -39,8 +45,13 @@ options::export_environment() {
 }
 
 options::export_app_defaults() {
-  local entry name value
-  for entry in "${APP_DEFAULTS[@]}"; do
+  local entry name value account_defaults
+  if [[ $(options::get advanced.run_as_root) == true ]]; then
+    account_defaults=("${ROOT_DEFAULTS[@]}")
+  else
+    account_defaults=("${UNPRIVILEGED_DEFAULTS[@]}")
+  fi
+  for entry in "${APP_DEFAULTS[@]}" "${account_defaults[@]}"; do
     name=${entry%%=*}
     value=${entry#*=}
     [[ -n ${!name+x} ]] || export "${name}=${value}"

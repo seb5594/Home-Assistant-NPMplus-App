@@ -57,7 +57,7 @@ Home Assistant; the proxy itself is the unchanged upstream release, put on the s
 1. Add this app repository to Home Assistant with the button above and install **NPMplus**.
 2. Start it, open **NPMplus** in the sidebar and create your administrator.
 3. Forward port 80 of your router to port **8080** of Home Assistant and port 443 (TCP, and UDP for
-   HTTP/3) to 443.
+   HTTP/3) to **8443**.
 4. Add your first proxy host.
 
 Coming from Nginx Proxy Manager? Read the [migration guide](docs/MIGRATION.md) **before** the first
@@ -86,8 +86,9 @@ port uses a self-signed certificate.
 
 - **Network.** The app uses the network of the host: it sees the real address of every client, and
   HTTP/3 needs no port mapping. It listens on 8080 for HTTP (so port 80 of the host stays free; the
-  router forwards 80 to it) and on 443 for HTTPS and HTTP/3. Both can be changed under *Network* in the
-  configuration. Proxy hosts therefore target `127.0.0.1:8123` for Home Assistant or the address of the
+  router forwards 80 to it) and on 8443 for HTTPS and HTTP/3. Both can be changed under *Network* in the
+  configuration. The app runs as an unprivileged user, which cannot use ports below 1024; *Advanced → Run as
+  root* brings back the upstream behaviour with port 443. Proxy hosts therefore target `127.0.0.1:8123` for Home Assistant or the address of the
   machine and the port of another app. The host name of the machine (*Settings → System → Network*)
   also resolves to `127.0.0.1`, so `hassos:8123` works too. Other names of the Home Assistant network
   such as `homeassistant` are not resolved on the host; hosts taken over from an app in that network

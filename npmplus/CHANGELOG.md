@@ -6,7 +6,7 @@
 
 * Original upstream changelog: [upstream release](https://github.com/ZoeyVid/NPMplus/releases/tag/2026-12-09-r2)
 
-* The base image stays on Alpine 3.24, the release of the NPMplus image: its native Node.js modules do not load on the Node.js of Alpine 3.25. The tests now open a database and compare the Alpine releases, so a base update that does not fit fails the build.
+* The base image is Alpine 3.25. NPMplus is built on Alpine 3.24, whose Node.js cannot load the native sqlite driver on 3.25, so the build compiles that one driver against the Node.js of the base. The tests open a database to prove it.
 
 ## 2026.11.21.8
 

@@ -493,10 +493,7 @@ upstream_programs_run_on_the_base_image() {
   nginx -V 2>&1 | grep -q "lua-nginx-module" || fail "nginx lacks the Lua module"
   certbot --version > /dev/null || fail "certbot does not run (is the Python of the venv still installed?)"
   node --version > /dev/null || fail "node does not run"
-  # The native modules of NPMplus are built for the Node.js of the Alpine release of its image, so
-  # the base image must come from the same Alpine release. Opening a database proves it.
-  assert_equals "$(cut -d. -f1,2 /usr/local/share/npmplus-app/upstream-alpine-release)" "$(cut -d. -f1,2 /etc/alpine-release)" \
-    "the base image runs another Alpine release than NPMplus; keep the base on the release of the upstream image"
+  # The native sqlite driver is compiled for the Node.js of this image; opening a database proves it.
   (cd /app && node --input-type=module -e "const { default: Database } = await import('better-sqlite3'); new Database(':memory:').close()") \
     || fail "the native sqlite module does not load"
   goaccess --version > /dev/null || fail "goaccess does not run"

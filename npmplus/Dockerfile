@@ -1,11 +1,22 @@
 # NPMplus for Home Assistant: the files of an upstream release on the shared Home Assistant base image.
 # renovate: datasource=docker depName=docker.io/zoeyvid/npmplus
 ARG NPMPLUS_VERSION=2026-12-09-r2
-# The Alpine release of the base must be the one of the NPMplus image: its native Node.js modules and
-# its Python environment are built for it. Raise it when the upstream image moves (the tests check it).
-ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.24-2026.11.1
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.11.1
 
 FROM docker.io/zoeyvid/npmplus:${NPMPLUS_VERSION} AS npmplus
+
+# NPMplus ships its one native Node.js module (the sqlite driver) built for the Node.js of its own
+# Alpine release. Compiling the same version against the Node.js of this base keeps the app
+# independent of that release.
+FROM ${BUILD_FROM} AS sqlite
+RUN apk add --no-cache build-base python3 nodejs nodejs-dev npm
+COPY --from=npmplus /app/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3/package.json /build/upstream-package.json
+WORKDIR /build
+RUN version=$(node -p "require('./upstream-package.json').version") \
+    && export npm_config_build_from_source=true npm_config_nodedir=/usr \
+    && npm install --no-save --ignore-scripts "better-sqlite3@${version}" \
+    && cd node_modules/better-sqlite3 \
+    && npm run install
 
 FROM ${BUILD_FROM}
 
@@ -23,15 +34,17 @@ COPY --from=npmplus /app /app
 COPY --from=npmplus /etc/certbot.ini /etc/logrotate /etc/crowdsec.conf.example /etc/crowdsec.conf.original \
     /etc/ban.html.original /etc/captcha.html.original /etc/
 COPY --from=npmplus /COPYING /LICENSE.MIT /
-# Lets the tests see that the base image runs the Alpine release the upstream binaries were built on.
-COPY --from=npmplus /etc/alpine-release /usr/local/share/npmplus-app/upstream-alpine-release
+COPY --from=sqlite /build/node_modules/better-sqlite3/build/Release/better_sqlite3.node /tmp/better_sqlite3.node
 
 COPY rootfs/ /
 COPY run.sh entrypoint.sh /
 
 # Adjust the admin UI for ingress and a dark default (patch-frontend.sh), then compress its files
 # once at the highest level (precompress-frontend.sh).
-RUN chmod a+x /run.sh /entrypoint.sh \
+RUN for driver in /app/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3/build/Release/better_sqlite3.node; do \
+        mv /tmp/better_sqlite3.node "$driver"; \
+    done \
+    && chmod a+x /run.sh /entrypoint.sh \
     && /usr/local/lib/npmplus-app/patch-frontend.sh \
     && /usr/local/lib/npmplus-app/precompress-frontend.sh
 

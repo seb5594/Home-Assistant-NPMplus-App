@@ -9,14 +9,13 @@ FROM docker.io/zoeyvid/npmplus:${NPMPLUS_VERSION} AS npmplus
 # Alpine release. Compiling the same version against the Node.js of this base keeps the app
 # independent of that release.
 FROM ${BUILD_FROM} AS sqlite
+ENV npm_config_build_from_source=true npm_config_nodedir=/usr
 RUN apk add --no-cache build-base python3 nodejs nodejs-dev npm
 COPY --from=npmplus /app/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3/package.json /build/upstream-package.json
 WORKDIR /build
-RUN version=$(node -p "require('./upstream-package.json').version") \
-    && export npm_config_build_from_source=true npm_config_nodedir=/usr \
-    && npm install --no-save --ignore-scripts "better-sqlite3@${version}" \
-    && cd node_modules/better-sqlite3 \
-    && npm run install
+RUN npm install --no-save --ignore-scripts "better-sqlite3@$(node -p "require('./upstream-package.json').version")"
+WORKDIR /build/node_modules/better-sqlite3
+RUN npm run install
 
 FROM ${BUILD_FROM}
 

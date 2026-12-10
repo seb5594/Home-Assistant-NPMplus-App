@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.10.1
+
+* The app runs as an unprivileged user (1000:1000) instead of root: it starts as root only to prepare its folders, like the upstream project does with `PUID` and `PGID`. It has no rights on the Supervisor and no extra Linux capabilities.
+* An unprivileged user cannot listen on ports below 1024, so HTTPS and HTTP/3 move from 443 to **8443**: forward port 443 of your router to 8443. *Advanced → Run as root* restores the previous behaviour with port 443.
+
 ## 2026.12.10
 
 * 📦 Update zoeyvid/npmplus to 2026-12-09-r2 (was 2026-11-18-r1).

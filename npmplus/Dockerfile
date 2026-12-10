@@ -47,7 +47,7 @@ RUN for driver in /app/node_modules/.pnpm/better-sqlite3@*/node_modules/better-s
     && /usr/local/lib/npmplus-app/patch-frontend.sh \
     && /usr/local/lib/npmplus-app/precompress-frontend.sh
 
-ARG BUILD_VERSION=2026.12.10
+ARG BUILD_VERSION=2026.12.10.1
 ARG BUILD_ARCH=amd64
 ENV NODE_ENV=production \
     NODE_OPTIONS=--use-openssl-ca \

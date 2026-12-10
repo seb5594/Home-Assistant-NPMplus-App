@@ -25,6 +25,11 @@ storage::expose_directory() {
     rm -rf "$internal"
   fi
   ln -sfn "$visible" "$internal"
+
+  # NPMplus runs as PUID:PGID, so the folder that lives outside /data must belong to that user too.
+  if [[ ${PUID:-0} != 0 ]]; then
+    chown -R "${PUID}:${PGID:-${PUID}}" "$visible"
+  fi
 }
 
 storage::prepare() {

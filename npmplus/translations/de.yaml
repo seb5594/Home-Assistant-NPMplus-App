@@ -199,6 +199,9 @@ configuration:
     name: Erweitert
     description: Für alles, was die anderen Optionen nicht abdecken.
     fields:
+      run_as_root:
+        name: Als root ausführen
+        description: NPMplus läuft standardmäßig als unprivilegierter Benutzer und nimmt HTTPS dann auf Port 8443 an (leite Port 443 deines Routers dorthin weiter). Einschalten, um wie das Upstream-Projekt als root mit HTTPS auf Port 443 zu laufen.
       extra_environment:
         name: Zusätzliche Umgebungsvariablen
         description: "Beliebig viele NPMplus-Umgebungsvariablen, je Eintrag ein NAME=Wert (zum Beispiel NGINX_LOAD_NJS_MODULE=true). Sie werden zuletzt gesetzt und überschreiben die Optionen oben. Welche Variablen es gibt, steht in der compose.yaml von NPMplus."

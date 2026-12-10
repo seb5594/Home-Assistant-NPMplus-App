@@ -126,7 +126,16 @@ options_apply_the_defaults_of_the_app() {
   assert_equals 5594 "$NPM_PORT" "the admin interface sits on the ingress port"
   [[ -z ${NPM_LISTEN_LOCALHOST+x} ]] || fail "the admin interface is reachable from the LAN unless the user restricts it"
 
-  for name in HTTP_PORT NPM_PORT; do unset "$name"; done
+  assert_equals 1000 "$PUID" "the app runs as an unprivileged user"
+  assert_equals 8443 "$HTTPS_PORT" "an unprivileged user cannot bind port 443"
+
+  for name in HTTP_PORT NPM_PORT PUID PGID HTTPS_PORT; do unset "$name"; done
+  write_options '{"advanced": {"run_as_root": true}}'
+  options::export_environment > /dev/null
+  assert_equals 0 "$PUID" "run_as_root keeps the upstream user"
+  assert_equals 443 "$HTTPS_PORT" "root may use the standard HTTPS port"
+
+  for name in HTTP_PORT NPM_PORT PUID PGID HTTPS_PORT; do unset "$name"; done
   write_options '{"network": {"http_port": 80, "admin_port": 81, "admin_localhost_only": true}, "advanced": {"extra_environment": ["NPM_PORT=82"]}}'
   options::export_environment > /dev/null
   assert_equals 80 "$HTTP_PORT" "an option beats the default"
@@ -155,6 +164,7 @@ every_mapped_variable_exists_upstream() {
 # ---- storage -----------------------------------------------------------------------------------
 
 storage_links_user_folders() {
+  export PUID=4242 PGID=4242
   mkdir -p "${DATA_DIR}/custom_nginx"
   echo 'from data' > "${DATA_DIR}/custom_nginx/old.conf"
   mkdir -p "${CONFIG_DIR}/custom_nginx"
@@ -168,6 +178,7 @@ storage_links_user_folders() {
   assert_equals 'newer' "$(cat "${CONFIG_DIR}/custom_nginx/old.conf")" "existing files in the config folder win"
   assert_file "${CONFIG_DIR}/custom_nginx/keep.conf" "files in the config folder stay"
   [[ -L ${DATA_DIR}/html ]] || fail "html must be a link"
+  assert_equals 4242 "$(stat -c %u "${CONFIG_DIR}/html")" "the folders outside /data belong to the user NPMplus runs as"
   assert_file "${CONFIG_DIR}/import" "the import folder is created for people to find"
 }
 

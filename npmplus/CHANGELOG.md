@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.10
+
+* 📦 Update zoeyvid/npmplus to 2026-12-09-r2 (was 2026-11-18-r1).
+
+* Original upstream changelog: [upstream release](https://github.com/ZoeyVid/NPMplus/releases/tag/2026-12-09-r2)
+
+* The base image is Alpine 3.25. NPMplus is built on Alpine 3.24, whose Node.js cannot load the native sqlite driver on 3.25, so the build compiles that one driver against the Node.js of the base. The tests open a database to prove it.
+
 ## 2026.11.21.8
 
 * The host name of the machine (*Settings → System → Network*) and its `.local` variant resolve to `127.0.0.1` inside the app, so proxy hosts can target `hassos:8123`.

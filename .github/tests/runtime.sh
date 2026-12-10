@@ -493,7 +493,9 @@ upstream_programs_run_on_the_base_image() {
   nginx -V 2>&1 | grep -q "lua-nginx-module" || fail "nginx lacks the Lua module"
   certbot --version > /dev/null || fail "certbot does not run (is the Python of the venv still installed?)"
   node --version > /dev/null || fail "node does not run"
-  (cd /app && node --input-type=module -e "await import('better-sqlite3')") || fail "the native sqlite module does not load"
+  # The native sqlite driver is compiled for the Node.js of this image; opening a database proves it.
+  (cd /app && node --input-type=module -e "const { default: Database } = await import('better-sqlite3'); new Database(':memory:').close()") \
+    || fail "the native sqlite module does not load"
   goaccess --version > /dev/null || fail "goaccess does not run"
   jq --version > /dev/null || fail "jq does not run"
 }

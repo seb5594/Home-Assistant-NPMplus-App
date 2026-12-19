@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026.12.19
+
+* 📦 Update zoeyvid/npmplus to 2026-12-19-r1 (was 2026-12-09-r2).
+
+<details>
+<summary>Original upstream changelog</summary>
+
+## What Changed since the last release
+* (breaking): adjust the log format to match the current develop builds, make sure to update your crowdsec collections
+
+## Image tags:
+* `docker.io/zoeyvid/npmplus:2026-12-19-r1` (fixed to this release)
+* `ghcr.io/zoeyvid/npmplus:2026-12-19-r1` (fixed to this release)
+* `docker.io/zoeyvid/npmplus:latest` (latest stable)
+* `ghcr.io/zoeyvid/npmplus:latest` (latest stable)
+* `docker.io/zoeyvid/npmplus:beta` (latest beta/stable)
+* `ghcr.io/zoeyvid/npmplus:beta` (latest beta/stable)
+
+**Full Changelog**: https://github.com/ZoeyVid/NPMplus/compare/2026-12-09-r2...2026-12-19-r1
+
+Source: [upstream release](https://github.com/ZoeyVid/NPMplus/releases/tag/2026-12-19-r1)
+</details>
+
 ## 2026.12.10
 
 * 📦 Update zoeyvid/npmplus to 2026-12-09-r2 (was 2026-11-18-r1).

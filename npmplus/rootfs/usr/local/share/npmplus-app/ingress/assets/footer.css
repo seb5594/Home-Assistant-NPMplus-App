@@ -20,3 +20,6 @@
 .npmplus-app-footer a:hover {
   color: var(--tblr-primary, inherit);
 }
+
+/* Shared Home Assistant web UI footer standard. */
+.npmplus-app-footer{display:grid;gap:.75rem;justify-content:center;text-align:center}.npmplus-app-footer-actions,.npmplus-app-footer-attribution{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem}.npmplus-app-footer a{display:inline-flex;align-items:center;justify-content:center;padding:.45rem .8rem;border:1px solid var(--tblr-border-color,rgba(128,128,128,.25));border-radius:.5rem;color:inherit;text-decoration:none}.npmplus-app-footer a:hover,.npmplus-app-footer a:focus-visible{color:var(--tblr-primary,inherit);text-decoration:underline}@media(max-width:560px){.npmplus-app-footer-actions,.npmplus-app-footer-attribution{flex-direction:column;align-items:stretch}}

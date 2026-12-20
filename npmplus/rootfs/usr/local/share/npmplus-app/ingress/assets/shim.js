@@ -25,13 +25,13 @@
   var prefix = ingress[0];
 
   var SUPPORT = {
-    project: "https://github.com/seb5594/Home-Assistant-NPMplus-App",
-    paypal: "https://paypal.me/seb5594",
+    project: "https://github.com/seb5594/Home-Assistant-Hub",
+    paypal: "https://PayPal.me/seb5594",
     coffee: "https://buymeacoffee.com/seb5594",
   };
 
   // Emoji are written as escapes so the file reads the same in every encoding.
-  var HEART = "\u2764\uFE0F";
+  var HEART = "\u2764\uFE0F\u200D\uD83D\uDD25\uFE0F";
   var GERMANY = "\uD83C\uDDE9\uD83C\uDDEA";
   var COFFEE = "\u2615";
   var BEER = "\uD83C\uDF7A";
@@ -144,10 +144,15 @@
 
   function buildFooter() {
     var footer = create("div", "npmplus-app-footer");
-    footer.appendChild(link("NPMplus for Home Assistant " + script.getAttribute("data-version"), SUPPORT.project));
-    footer.appendChild(create("span", "", "Made with " + HEART + " in Germany " + GERMANY));
-    footer.appendChild(link("Support my work " + COFFEE + BEER, SUPPORT.coffee));
-    footer.appendChild(link("PayPal", SUPPORT.paypal));
+    var actions = create("div", "npmplus-app-footer-actions");
+    actions.appendChild(link("Take a look at my other Home Assistant Projects!", SUPPORT.project));
+    actions.appendChild(link("☕ Support my work 🍺", SUPPORT.paypal));
+    footer.appendChild(actions);
+
+    var attribution = create("div", "npmplus-app-footer-attribution");
+    attribution.appendChild(link("Application developed by seb5594 (Sebastian Schmidt)", "https://github.com/seb5594/Home-Assistant-NPMplus-App"));
+    attribution.appendChild(link("Made with ❤️‍🔥 in Germany 🇩🇪", "https://github.com/seb5594"));
+    footer.appendChild(attribution);
     return footer;
   }
 

@@ -11,7 +11,7 @@ HTTP/3, more security by default and many extra features.
 2. Create the administrator account when asked. (To skip the wizard, set the initial administrator
    under **Accounts and sessions** before the first start.)
 3. Forward port **80** of your router to port **8080** of your Home Assistant machine, and port
-   **443** (TCP, and UDP for HTTP/3) to 443.
+   **443** (TCP, and UDP for HTTP/3) to port **8443**.
 4. Add a proxy host in NPMplus and request a certificate for it.
 
 Coming from Nginx Proxy Manager? Your hosts, users and certificates can be taken over, see
@@ -37,8 +37,8 @@ no port mapping.
 | Port | Purpose |
 | --- | --- |
 | `8080/tcp` | HTTP, also used by certificate validation (HTTP-01). Forward port 80 of your router here. |
-| `443/tcp` | HTTPS |
-| `443/udp` | HTTP/3 (QUIC) |
+| `8443/tcp` | HTTPS |
+| `8443/udp` | HTTP/3 (QUIC) |
 | `5594/tcp` | Admin interface over HTTPS; the sidebar entry uses the same port through the Supervisor's network |
 
 The HTTP and HTTPS ports can be changed under **Network** in the app configuration.

@@ -1,27 +1,9 @@
 # Changelog
 
-## 2026.12.19
+## 2026.12.10.1
 
-* 📦 Update zoeyvid/npmplus to 2026-12-19-r1 (was 2026-12-09-r2).
-
-<details>
-<summary>Original upstream changelog</summary>
-
-## What Changed since the last release
-* (breaking): adjust the log format to match the current develop builds, make sure to update your crowdsec collections
-
-## Image tags:
-* `docker.io/zoeyvid/npmplus:2026-12-19-r1` (fixed to this release)
-* `ghcr.io/zoeyvid/npmplus:2026-12-19-r1` (fixed to this release)
-* `docker.io/zoeyvid/npmplus:latest` (latest stable)
-* `ghcr.io/zoeyvid/npmplus:latest` (latest stable)
-* `docker.io/zoeyvid/npmplus:beta` (latest beta/stable)
-* `ghcr.io/zoeyvid/npmplus:beta` (latest beta/stable)
-
-**Full Changelog**: https://github.com/ZoeyVid/NPMplus/compare/2026-12-09-r2...2026-12-19-r1
-
-Source: [upstream release](https://github.com/ZoeyVid/NPMplus/releases/tag/2026-12-19-r1)
-</details>
+* The app runs as an unprivileged user (1000:1000) instead of root: it starts as root only to prepare its folders, like the upstream project does with `PUID` and `PGID`. It has no rights on the Supervisor and no extra Linux capabilities.
+* An unprivileged user cannot listen on ports below 1024, so HTTPS and HTTP/3 move from 443 to **8443**: forward port 443 of your router to 8443. *Advanced → Run as root* restores the previous behaviour with port 443.
 
 ## 2026.12.10
 

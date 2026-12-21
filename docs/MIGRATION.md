@@ -134,7 +134,7 @@ setting first; see guide B.)
 NPMplus changed many forms compared to Nginx Proxy Manager, so go through the hosts once:
 
 - **Forward the port.** NPMplus listens on 8080 for HTTP instead of 80: let your router forward port 80
-  to 8080 (443 stays 443).
+  to 8080 (443 goes to 8443).
 - **Check the targets.** NPMplus uses the network of the host, where the names of the Home Assistant
   network (`homeassistant`, `<id>-<app>.local.hass.io`) are not resolved. Change such targets to
   `127.0.0.1` for Home Assistant and to the address of the machine plus the port for other apps.

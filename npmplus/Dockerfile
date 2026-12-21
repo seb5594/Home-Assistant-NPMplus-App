@@ -1,6 +1,6 @@
 # NPMplus for Home Assistant: the files of an upstream release on the shared Home Assistant base image.
 # renovate: datasource=docker depName=docker.io/zoeyvid/npmplus
-ARG NPMPLUS_VERSION=2026-12-09-r2
+ARG NPMPLUS_VERSION=2026-12-19-r1
 ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25-2026.11.1
 
 FROM docker.io/zoeyvid/npmplus:${NPMPLUS_VERSION} AS npmplus
@@ -47,7 +47,7 @@ RUN for driver in /app/node_modules/.pnpm/better-sqlite3@*/node_modules/better-s
     && /usr/local/lib/npmplus-app/patch-frontend.sh \
     && /usr/local/lib/npmplus-app/precompress-frontend.sh
 
-ARG BUILD_VERSION=2026.12.10.1
+ARG BUILD_VERSION=2026.12.19.1
 ARG BUILD_ARCH=amd64
 ENV NODE_ENV=production \
     NODE_OPTIONS=--use-openssl-ca \

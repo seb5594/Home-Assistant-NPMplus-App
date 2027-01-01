@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.19.2
+
+* Rebuild on Home Assistant base Alpine 3.25, release 2026.12.0; NPMplus upstream release remains 2026-12-19-r1.
+* Publish the existing app catalog configuration again: HTTPS and HTTP/3 default to port 443, with upstream user behavior (root by default) rather than the app-specific unprivileged mode of 2026.12.19.1. The `advanced.run_as_root` option is no longer part of the app schema. If upgrading from 2026.12.19.1, review custom network and user settings, remove the obsolete option if configured, verify that port 443 is free, and review any router forwarding from 443 to 8443. Explicit custom settings can change these defaults.
+
 ## 2026.12.19
 
 * 📦 Update zoeyvid/npmplus to 2026-12-19-r1 (was 2026-12-09-r2).
